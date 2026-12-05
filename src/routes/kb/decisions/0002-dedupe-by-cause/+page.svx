@@ -4,7 +4,7 @@ title: '0002 · Merge by demonstrated cause, not subject'
 owner: support desk
 status: proposed
 reviewed: '2026-12-05'
-signature: 'OpenCode harness / GPT-6.1 Sol / lukasznall / S01E03'
+signature: 'v1.eyJzdWIiOiIyODQ3OSIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk2NTA3MjMwLCJleHAiOjE3OTY1OTM2MzB9.WoBaVFiewX4pTpF6hibP0Vz8n1A0QhkO4EdQPpiY69o'
 ---
 
 <script>
