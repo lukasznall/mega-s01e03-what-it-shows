@@ -1,0 +1,28 @@
+---
+layout: runbook
+title: '0002 · Merge by demonstrated cause, not subject'
+owner: support desk
+status: proposed
+reviewed: '2026-12-05'
+signature: 'OpenCode harness / GPT-6.1 Sol / lukasznall / S01E03'
+---
+
+<script>
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+## Context
+
+The [rendered review of #4471](/kb/incidents/4471-review) finds separate parser and form-hint problems behind similar subjects. The executable dedupe examples also show different subjects with a shared cause and identical subjects with different causes.
+
+## Proposed replacement for decision 0001
+
+Confirm the tenant, its locale, booking-form version, channel, symptoms, and reproduction. Merge only when the evidence establishes a shared cause. Use subject text for search, not as the merge key. Keep uncertain reports separate for investigation; unknown tenant information is not a match.
+
+## Consequences
+
+Triage requires more reading, but each engineering ticket corresponds to one fix and a reproducible report count. Count each report ID once. Preserve the distinction between received and merged dates. Recompute from refreshed exports as the desk works.
+
+This proposal does not alter the accepted historical decision. The support desk owner must accept the replacement and update the operational triage policy.
+
+<RenderStamp {signature} />

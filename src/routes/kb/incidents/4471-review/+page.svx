@@ -1,0 +1,64 @@
+---
+layout: runbook
+title: '#4471 reviewed: separate causes, separate tickets'
+owner: support desk
+status: reviewed
+reviewed: '2026-12-05'
+signature: 'OpenCode harness / GPT-6.1 Sol / lukasznall / S01E03'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import IncidentReview from '#lib/kb/IncidentReview.svelte';
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+## Decision for the desk
+
+Do not treat “known” on [the original incident](/kb/incidents/4471) as proof that every merged report has the same cause or that anything is fixed. Keep one engineering ticket per cause, not per matching subject. The parser fix does not repair the booking-form hint.
+
+This is a review of the 4 October export, not a live view of today's queue. The desk continues to receive reports. Re-import, deduplicate, recompute, and review unfamiliar tenants before reusing these totals. Tables below run the exported code over the files; the prose does not freeze their counts.
+
+## What the rendered evidence shows
+
+<IncidentReview />
+
+### Historical export view, before this review opened new tickets
+
+The table below preserves the original export's ticket mapping. Its “no ticket of its own” label describes that export, not the current GitHub state. The new form-hint ticket is linked in the table above.
+
+<CauseTable ticket={4471} />
+
+### Parser: wrong date interpretation
+
+The shared parser reads month first while the tenant writes day first. For example, report `R-41200` describes 7 April arriving as 4 July; `R-41203` describes 2 December becoming 12 February. Read dates using the tenant's locale, not the reporter's browser locale. Test app, email, and booking-v2 inputs and keep booking-v3's separate hint problem in its own ticket.
+
+### Form hint: instructions disagree with parsing
+
+For day-first tenants on booking-v3, the form prints `MM/DD/YYYY`, but reads the submitted value day first. Reports `R-41230`, `R-41241`, and `R-41251` use that form. Align the hint, accepted input, and validation with the tenant's locale. Changing the shared month-first parser alone does not fix this path.
+
+`causes.ts` derives the grouping from tenant locale, booking-form version, and report channel. It asks `Intl.DateTimeFormat` for date order. `meta.intakeTag` is only an intake guess; a matching subject is not evidence of a shared cause. The same tenant can have both problems through different channels.
+
+## When it happened
+
+<QueueTimeline ticket={4471} />
+
+The weekly chart distinguishes when reports arrived from when the desk merged them. A large merge bar is not a new incident. Continued received bars mean the old “one fix queued” message is insufficient evidence of resolution.
+
+## What changes in triage
+
+[Decision 0001](/kb/decisions/0001-dedupe-by-subject) and [the old triage prose](/kb/triage/dedupe) were last reviewed in 2024 and conflict with the executable cause checks. Their accepted status does not make them current. The shared frame warns when a review is older than its configured threshold.
+
+Never edit an accepted decision to conceal its history. [Proposed decision 0002](/kb/decisions/0002-dedupe-by-cause) records the replacement rule for desk-owner approval. Until that approval, escalate a conflict rather than silently applying the subject-only merge rule.
+
+<DedupeExplorer />
+
+Use tenant, locale, form version, channel, body, and reproduction evidence to compare causes. Unknown tenants remain unplaced: two unknown reports are not proven duplicates. Ask for missing evidence instead of merging by default. Track the one-day-shift reports explicitly until their cause is established.
+
+## Follow-up and verification
+
+Support should route new reports to the separate linked issues and retain original report IDs. Engineering should verify each fix independently with unambiguous date assertions and regressions for both date orders. Before claiming resolution, inspect reports received after deployment, not just a smaller merge queue. No product fix is shipped by this review.
+
+<RenderStamp {signature} />
